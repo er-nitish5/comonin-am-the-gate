@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="description" content="Comonin am the GATE — GATE Architecture & Planning (AR) 2027/28 Prep Studio with Syllabus, Mind Maps, 10-Year PYQs (2016–2026), and Dual-Mode Mock Tests." />
+  <title>Comonin am the GATE — GATE AR Prep Studio</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icon.svg" alt="Comonin am the GATE logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">Comonin am the GATE</div>
+          <div class="brand-subtitle">GATE AR 2027 / 2028 • GA + Part A + Part B1</div>
+        </div>
+      </div>
+
+      <nav class="primary-tabs desktop-only" aria-label="Main sections">
+        <button class="tab-btn active" data-tab="syllabus">
+          <span class="tab-icon">🧭</span>
+          <span>Syllabus &amp; Mind Maps</span>
+        </button>
+        <button class="tab-btn" data-tab="pyqs">
+          <span class="tab-icon">📚</span>
+          <span>10-Year PYQs</span>
+          <span class="tab-badge" id="badge-pyq-count">0</span>
+        </button>
+        <button class="tab-btn" data-tab="mock">
+          <span class="tab-icon">⏱️</span>
+          <span>Mock Tests</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill" id="btn-open-vault" title="Study Vault, Weak Topics & Backup">
+          <span>📊</span>
+          <span class="hide-xs">Vault</span>
+          <span class="weak-dot hidden" id="weak-indicator">0</span>
+        </button>
+        <button class="icon-pill" id="btn-theme-toggle" title="Toggle Drafting Light / Studio Dark">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- ==================== TAB 1: SYLLABUS & MIND MAPS ==================== -->
+      <section id="tab-syllabus" class="tab-panel active" aria-label="Syllabus and Mind Maps">
+        <div class="syllabus-layout">
+          <aside class="topic-sidebar" id="topic-sidebar">
+            <div class="sidebar-controls">
+              <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="search" id="syllabus-search" placeholder="Search topic, code, architect, NBC..." autocomplete="off" />
+              </div>
+              <div class="chip-row" id="syllabus-group-chips">
+                <button class="chip active" data-group="ALL">All</button>
+                <button class="chip" data-group="GA">GA</button>
+                <button class="chip" data-group="Part A">Part A</button>
+                <button class="chip" data-group="Part B1">Part B1</button>
+                <button class="chip" data-group="WEAK">Weak</button>
+                <button class="chip" data-group="BOOKMARK">Saved</button>
+              </div>
+            </div>
+            <div class="topic-list" id="topic-list"></div>
+          </aside>
+
+          <div class="topic-stage" id="topic-stage">
+            <!-- Mobile topic selector bar -->
+            <div class="mobile-topic-bar mobile-only">
+              <button class="btn-secondary full-width" id="btn-toggle-topics">
+                <span>☰ Browse All 18 Syllabus Modules</span>
+                <span id="mobile-active-topic-label"></span>
+              </button>
+            </div>
+            <div id="topic-detail-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 10-YEAR PYQs ==================== -->
+      <section id="tab-pyqs" class="tab-panel" aria-label="Previous Year Questions">
+        <div class="container">
+          <div class="panel-header-card">
+            <div>
+              <h1>10-Year GATE AR PYQ Bank (2016–2026)</h1>
+              <p class="muted">Filter by year range, syllabus topic, format (MCQ / MSQ / NAT), or missed questions. Every explanation links straight back to its syllabus mind map.</p>
+            </div>
+            <div class="stats-mini-grid" id="pyq-stats-strip"></div>
+          </div>
+
+          <div class="filter-deck">
+            <div class="filter-grid">
+              <div class="filter-field year-range-field">
+                <label>Year Range (<span id="year-range-label">2016 – 2026</span>)</label>
+                <div class="year-controls">
+                  <select id="pyq-year-from" aria-label="From Year"></select>
+                  <span class="muted">to</span>
+                  <select id="pyq-year-to" aria-label="To Year"></select>
+                </div>
+                <div class="preset-row">
+                  <button class="preset-chip active" data-from="2016" data-to="2026">All 10+ Yrs</button>
+                  <button class="preset-chip" data-from="2022" data-to="2026">New Pattern (22–26)</button>
+                  <button class="preset-chip" data-from="2024" data-to="2026">Latest 3 Yrs</button>
+                  <button class="preset-chip" data-from="2016" data-to="2021">2016–2021</button>
+                </div>
+              </div>
+
+              <div class="filter-field">
+                <label for="pyq-topic-filter">Section / Topic</label>
+                <select id="pyq-topic-filter"></select>
+              </div>
+
+              <div class="filter-field">
+                <label for="pyq-type-filter">Format &amp; Marks</label>
+                <div class="dual-select">
+                  <select id="pyq-type-filter">
+                    <option value="ALL">All Formats</option>
+                    <option value="MCQ">MCQ (Single)</option>
+                    <option value="MSQ">MSQ (Multi)</option>
+                    <option value="NAT">NAT (Numeric)</option>
+                  </select>
+                  <select id="pyq-marks-filter">
+                    <option value="ALL">All Marks</option>
+                    <option value="1">1 Mark</option>
+                    <option value="2">2 Marks</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-field">
+                <label for="pyq-status-filter">Progress &amp; Search</label>
+                <div class="dual-select">
+                  <select id="pyq-status-filter">
+                    <option value="ALL">All Questions</option>
+                    <option value="UNATTEMPTED">Unattempted</option>
+                    <option value="INCORRECT">Missed / Weak</option>
+                    <option value="BOOKMARKED">Bookmarked</option>
+                  </select>
+                  <input type="search" id="pyq-search" placeholder="Keyword..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-footer">
+              <div class="view-toggle-group">
+                <button class="chip active" id="pyq-mode-list">Feed View</button>
+                <button class="chip" id="pyq-mode-focus">Single-Card Focus</button>
+                <button class="chip" id="pyq-btn-shuffle">🔀 Shuffle</button>
+                <button class="chip" id="pyq-btn-reset-filters">↺ Reset Filters</button>
+              </div>
+              <div class="muted small" id="pyq-match-count"></div>
+            </div>
+          </div>
+
+          <div id="pyq-list-container"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: MOCK TESTS ==================== -->
+      <section id="tab-mock" class="tab-panel" aria-label="Mock Tests">
+        <div class="container" id="mock-root"></div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-bottom-nav mobile-only" aria-label="Mobile Navigation">
+      <button class="bottom-tab active" data-tab="syllabus">
+        <span>🧭</span>
+        <span>Syllabus</span>
+      </button>
+      <button class="bottom-tab" data-tab="pyqs">
+        <span>📚</span>
+        <span>10Y PYQs</span>
+      </button>
+      <button class="bottom-tab" data-tab="mock">
+        <span>⏱️</span>
+        <span>Mock Test</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PERSONAL STUDY VAULT & BACKUP MODAL -->
+  <div class="modal-backdrop hidden" id="vault-modal" role="dialog" aria-modal="true" aria-labelledby="vault-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="vault-title">Personal Study Vault &amp; Portability</h2>
+          <p class="muted small">Saved locally in your browser — export JSON anytime to sync between office PC and phone.</p>
+        </div>
+        <button class="icon-pill" id="btn-close-vault" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="vault-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN MIND MAP MODAL -->
+  <div class="modal-backdrop hidden" id="mindmap-modal" role="dialog" aria-modal="true" aria-label="Expanded Mind Map">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="mindmap-modal-title">Interactive Mind Map</h2>
+        <button class="icon-pill" id="btn-close-mindmap-modal" aria-label="Close mind map">✕</button>
+      </div>
+      <div class="modal-body" id="mindmap-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- DATA MODULES (Plain JS scripts so app works both on GitHub Pages HTTPS and local file://) -->
+  <script src="data/syllabus_part1.js"></script>
+  <script src="data/syllabus_part2.js"></script>
+  <script src="data/pyqs_2016_2020.js"></script>
+  <script src="data/pyqs_2021_2026.js"></script>
+  <script src="data/mocks_full.js"></script>
+  <script src="data/mocks_drills.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
